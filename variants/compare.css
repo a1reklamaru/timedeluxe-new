@@ -1,0 +1,164 @@
+html {
+  --review-height: 64px;
+  scroll-behavior: auto;
+  scroll-padding-top: var(--review-height);
+}
+#review-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  color: #fffaf1;
+  background: #321e16;
+  font: 500 14px/1.35 Montserrat, Arial, sans-serif;
+}
+.review-inner {
+  margin: auto;
+  max-width: 1728px;
+  padding-inline: clamp(14px, 2vw, 34px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0 16px;
+  align-items: center;
+  min-height: var(--review-height);
+}
+#review-bar svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.review-home, .review-copy, #review-bar nav, #review-bar nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.review-home {justify-self: start; color: #eadacc}
+.review-copy {
+  justify-self: end;
+  border: 1px solid #cdb39b;
+  padding-inline: 14px;
+  color: var(--cream);
+}
+#review-bar nav {align-self: stretch; gap: 0}
+#review-bar nav a {
+  flex: auto;
+  align-self: stretch;
+  padding: 0 clamp(13px, 1.65vw, 28px);
+  color: #f3e4d8;
+}
+#review-bar nav b {font-weight: inherit}
+#review-bar nav i {display: none; font-style: normal}
+#review-bar nav span {color: #dcbf9b; font-variant-numeric: tabular-nums}
+#review-bar nav a[aria-current] {
+  background: #56392a;
+  color: white;
+  box-shadow: inset 0 -3px var(--cream);
+}
+#review-bar :is(a,button):focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+.review-feedback {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: max(12px, (100% - 1680px) / 2);
+  background: #321e16;
+  color: white;
+  padding: 15px 20px;
+  max-width: calc(100% - 24px);
+  box-shadow: 0 6px 24px #321e1626;
+}
+.review-feedback textarea {
+  display: block;
+  width: min(400px, 100%);
+  font: 400 16px/1.4 Montserrat, sans-serif;
+  padding: 10px;
+  margin-top: 8px;
+  resize: vertical;
+}
+.review-feedback button {min-height: 44px; color: var(--cream); text-decoration: underline}
+#td-atelier {
+  max-width: 1250px;
+  margin: 0 auto var(--gap);
+  border-block: var(--line);
+}
+#td-atelier .salon .review-note {
+  text-align: center;
+  color: #6c5c52;
+  font-size: clamp(11px, 1.35cqw, 14px);
+  padding-top: 16px;
+}
+.duo {
+  border-block: var(--line);
+  margin-bottom: var(--gap);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block: clamp(14px, 1.5vw, 24px);
+  color: var(--cocoa);
+}
+.duo button {
+  display: grid;
+  padding-inline: clamp(12px, 2vw, 36px);
+  align-items: center;
+}
+.duo button + button {border-left: 1px solid #d8cbbf}
+.duo img {
+  width: 100%;
+  height: clamp(158.2px, 18.06vw, 325.5px);
+  object-fit: contain;
+}
+.duo span {font: 400 clamp(22px, 1.85vw, 32px)/1.22 var(--display); text-wrap: balance}
+.duo small {font-size: clamp(13px, 1vw, 17px); color: #6b5243}
+.duo-compact button {text-align: center; gap: 4px}
+.duo-compact small {margin-top: 8px}
+.duo-side button {grid-template-columns: 43% 1fr; gap: 5%}
+.duo-side small {display: block; margin-top: 15px}
+@media (hover:hover) {
+  #review-bar nav a:hover, .review-copy:hover {background: #553725}
+  .review-home:hover {color: white}
+  .duo button:hover span {text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px}
+}
+@media (max-width: 1130px) {
+  #review-bar {font-size: 13px}
+  #review-bar nav a {padding-inline: 12px}
+  .review-inner {gap: 0 8px}
+}
+@media (max-width: 960px) {
+  html {--review-height: 98px}
+  .review-inner {grid-template-columns: 1fr auto; padding: 0; grid-template-rows: 54px 44px}
+  .review-home {margin-left: 12px}
+  .review-copy {margin-right: 8px; padding-inline: 10px}
+  #review-bar nav {grid-row: 2; grid-column: 1 / -1; box-shadow: inset 0 1px #65483a}
+  #review-bar nav a {padding-inline: 5px}
+}
+@media (max-width: 759px) {
+  .duo img {height: min(27.3vw, 172.9px)}
+  .duo span {font-size: clamp(17px, 4.45vw, 23px)}
+  .duo small {font-size: 12px}
+  .duo-compact button {padding-inline: 5px}
+}
+@media (max-width: 610px) {
+  .duo-side {grid-template-columns: 1fr; padding: 0 14px}
+  .duo-side button {grid-template-columns: 36% 1fr; padding: 12px 2vw; gap: 8%}
+  .duo-side button + button {border-left: none; border-top: 1px solid #d8cbbf}
+  .duo-side small {margin-top: 10px}
+  .duo-side span {font-size: clamp(20px, 5.5vw, 23px)}
+}
+@media (max-width: 540px) {
+  #review-bar {font-size: clamp(11px, 3.15vw, 13px)}
+  #review-bar nav a, .review-home, .review-copy {gap: 5px; padding-inline: 4px}
+  .review-home {margin-left: 4px}
+  .review-copy {padding-inline: 7px}
+  #review-bar nav b {display: none}
+  #review-bar nav i {display: inline}
+}
+@media (max-width: 365px) {
+  .review-copy svg {display: none}
+  .duo span {font-size: 15.5px}
+  .duo-side span {font-size: 19px}
+}

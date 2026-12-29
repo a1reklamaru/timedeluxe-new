@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fff3cc">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+  <title>TiMe Deluxe Moscow — Галерея подарков и кафе-гостиная</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="main.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-3 5.8 5.6-1 12 6.3 18.4-1 27 5.8 20.5 12.5Z"/></symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.4 6.4"/></symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><path d="M1 4h3l3 12h12l3-9H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M3 4h18v17H3zM7 4a5 5 0 0 0 10 0"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h22"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16m0-16L4 20"/></symbol>
+  </svg>
+  <div class="page">
+  <header>
+    <nav class="site-nav" aria-label="Основное меню">
+      <div class="links left">
+        <button data-open="catalog" class="catalog">Каталог</button>
+        <a href="#gastronomy">Гастрономия</a>
+        <button data-open="services">Услуги</button>
+        <button data-open="business">Бизнесу</button>
+      </div>
+      <a class="brand" href="#top" aria-label="Time Deluxe, в начало"><img src="assets/logo.svg" width="166" height="67" alt="TiMe Deluxe Concierge Moscow"></a>
+      <div class="links right">
+        <button class="icon desktop" data-open="search" aria-label="Поиск"><svg aria-hidden="true"><use href="#glass"/></svg></button>
+        <button class="desktop" data-open="about">О нас</button>
+        <a class="desktop" href="#events">Афиша</a>
+        <button class="desktop" data-open="contact">Связаться</button>
+        <button class="icon" data-open="favorites" aria-label="Избранное"><svg aria-hidden="true"><use href="#heart"/></svg><span hidden></span></button>
+        <button class="icon" data-open="basket" aria-label="Корзина"><svg class="desktop" aria-hidden="true"><use href="#cart"/></svg><svg class="mobile" aria-hidden="true"><use href="#bag"/></svg><span hidden></span></button>
+        <button class="icon mobile" data-open="navigation" aria-label="Меню сайта"><svg aria-hidden="true"><use href="#bars"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-label="Москва и показ в Баку" aria-roledescription="карусель">
+      <div class="hero-text">
+        <div class="hero-line"><span id="season">Сезоны на Тверской</span><span id="counter">(01 / 02)</span></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="moscow-copy">
+            <h1>Галерея подарков<br>и кафе-гостиная</h1>
+            <p>Здесь встречаются за чаем, примеряют украшения и выбирают подарки.</p>
+            <div class="hours"><span>1-я Тверская-Ямская, 2А</span><span>Ежедневно <span class="mobile">с </span>9:00<span class="mobile"> до </span><span class="desktop">–</span>21:00</span></div>
+            <div class="actions"><a class="frame" href="#visit">Что здесь есть</a><a class="more" href="#address">Как добраться</a></div>
+          </div>
+          <div id="baku-copy" hidden>
+            <h2>TiMe Deluxe<br>на подиуме в Баку</h2>
+            <p>Коллекция «Талисман» на юбилейном показе Azerbaijan Fashion Week.</p>
+            <div class="hours">Июль 2026 · Баку</div>
+            <div class="actions"><button class="frame" data-open="show">О показе</button><a class="more" href="#events">Афиша</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="film hall" id="hall">
+          <picture><source media="(max-width: 759px)" srcset="assets/hall-mobile.jpg"><img src="assets/hall.jpg" alt="Московский зал с белым диваном, витринами и столиком у окна" width="640" height="427" fetchpriority="high"></picture>
+          <video playsinline muted preload="none" aria-label="Прогулка по галерее от входа до винтовой лестницы" src="video/hall.mp4"></video>
+          <button class="player" aria-label="Смотреть видео зала" data-name="видео зала"><span></span></button>
+        </div>
+        <div class="film baku" id="baku" hidden>
+          <img src="assets/baku.jpg" width="720" height="1280" alt="Выход модели на подиум в Баку" loading="lazy">
+          <video playsinline muted preload="none" src="video/baku.mp4" aria-label="Модели на подиуме Azerbaijan Fashion Week"></video>
+          <button class="player" aria-label="Смотреть показ в Баку" data-name="показ в Баку"><span></span></button>
+        </div>
+        <button class="slide" aria-label="Следующий слайд — показ в Баку"></button>
+      </div>
+    </section>
+    <nav class="visit" id="visit" aria-label="Что здесь есть">
+      <div class="choices">
+        <button data-open="gifts"><img src="assets/presents.jpg" width="300" height="300" alt=""><span>Подарки</span><small>Посмотреть коллекции</small></button>
+        <button data-open="menu"><img src="assets/afternoon.png" width="300" height="300" alt=""><span>Чай и кофе</span><small>Открыть меню</small></button>
+        <a href="#photo"><img src="assets/ring.jpg" width="480" height="720" alt=""><span>Фотосессия</span><small>Узнать о съёмке</small></a>
+        <a href="#evening"><img src="assets/friends.jpg" width="480" height="720" alt=""><span>Свой вечер</span><small>Обсудить встречу</small></a>
+      </div>
+      <button class="more all" data-open="catalog">Все подборки</button>
+    </nav>
+    <section id="gastronomy">
+      <p class="intro">Встретимся за чаем на Тверской.<br>Выберите десерт и примерьте украшения у витрины.</p>
+      <div class="scene tea">
+        <img class="back" src="assets/tea.png" width="1389" height="768" loading="lazy" alt="Подача десертов на этажерке">
+        <div class="ribbon"><div class="plaque">
+          <h2>Галерея вкусов</h2><p>— кафе-гостиная</p>
+          <div class="actions"><button class="frame more" data-open="menu">Смотреть меню</button><button class="more" data-open="tea">Время чая</button></div>
+        </div></div>
+      </div>
+    </section>
+    <section id="jewelry" class="showcase" aria-label="Украшения">
+      <button data-open="falls"><img width="1254" height="1254" loading="lazy" src="assets/falls.png" alt=""><span><b>Украшение<br>Хрустальный водопад</b></span></button>
+      <button data-open="cascade"><img width="1254" height="1254" loading="lazy" src="assets/cascade.png" alt=""><span><b>Колье Карамельный<br>каскад</b></span></button>
+    </section>
+    <section id="photo" class="feature">
+      <div class="pair"><img width="480" height="720" loading="lazy" src="assets/ring.jpg" alt="На открытии гостья примеряет кольцо"><img width="480" height="720" loading="lazy" src="assets/guests.jpg" alt="Гости у стола с украшениями"></div>
+      <div class="story"><p>— в галерее на Тверской</p><h2>Фотосессия<br>с украшениями</h2><button class="more" data-open="shoot">Узнать о съёмке</button></div>
+      <p class="credit">Кадры с открытия галереи 22 декабря</p>
+    </section>
+    <section class="bouquet" id="flowers">
+      <img class="back" src="assets/flowers.jpg" loading="lazy" width="1376" height="768" alt="Букет с лентой в шляпной коробке">
+      <div><h2>Цветы под заказ</h2><p>Подберём букет к вашей встрече или к подарку</p></div>
+      <button class="frame more" data-open="bouquet">Выбрать букет</button>
+    </section>
+    <section id="evening">
+      <p class="intro">Гости TiMe Deluxe Concierge на открытии галереи<br>22 декабря · Москва</p>
+      <div class="feature">
+        <div class="pair"><img width="480" height="720" loading="lazy" src="assets/friends.jpg" alt="Гостьи в зале у витрины"><img width="480" height="720" loading="lazy" src="assets/evening.jpg" alt="Встреча гостей на открытии"></div>
+        <div class="story cocoa"><h2>Свой вечер на Тверской</h2><p>Соберите за одним столом тех, с кем давно хотелось увидеться.</p><button class="more" data-open="meet">Обсудить свой вечер</button></div>
+      </div>
+    </section>
+    <section class="scene film" id="events">
+      <img class="back" width="1440" height="757" src="assets/events.png" alt="Гости праздничного вечера" loading="lazy">
+      <video playsinline muted preload="none" src="video/events.mp4" aria-label="Кадры концертов, приёмов и модных показов"></video>
+      <button class="player" aria-label="Смотреть видео о событиях" data-name="видео о событиях"><span></span></button>
+      <div class="ribbon"><div class="plaque cocoa"><h2>#ЛЮКСДЕПО</h2><p>— события и встречи</p>
+        <button class="frame more" data-open="archive">Прошедшие события</button>
+      </div></div>
+    </section>
+    <section class="scene film" id="travel">
+      <img class="back" width="1920" height="1080" src="assets/travel.jpg" alt="Яхта на фоне гор в морской бухте" loading="lazy">
+      <video playsinline muted preload="none" src="video/travel.mp4" aria-label="Яхта в бухте у скал Эль-Нидо"></video>
+      <button class="player" aria-label="Смотреть видео о путешествиях" data-name="видео о путешествиях"><span></span></button>
+      <div class="ribbon"><div class="plaque"><h2>Тревел консьерж</h2><p>— создаём воспоминания</p>
+        <button class="frame more" data-open="journey">Об услуге</button>
+      </div></div>
+    </section>
+    <section class="scene" id="address">
+      <img width="1440" height="757" class="back" src="assets/address.png" alt="Фасад Vesper на 1-й Тверской-Ямской" loading="lazy">
+      <div class="ribbon"><div class="plaque cocoa">
+        <h2>На Тверской</h2><p>1-я Тверская-Ямская, 2А · Левое крыло Vesper</p>
+        <div class="actions"><button class="frame more" data-open="route">Как добраться</button><button class="more" data-open="about">О месте</button></div>
+      </div></div>
+    </section>
+  </main>
+  <footer>
+    <div><a href="#top" aria-label="В начало страницы"><img src="assets/logo.svg" alt="TiMe Deluxe" width="166" height="67" loading="lazy"></a><button class="frame more" data-open="tour">Экскурс</button></div>
+    <div><h2>Каталог</h2><button data-open="gifts">Подарки</button><a href="#jewelry">Украшения</a><a href="#flowers">Цветы</a></div>
+    <div><h2>Услуги</h2><button data-open="pack">Упаковка</button><button data-open="delivery">Доставка</button><button data-open="business">Компаниям и бизнесу</button></div>
+    <div><h2>События</h2><button data-open="archive">Календарь событий</button><a href="#address">На Тверской</a><a href="#gastronomy">Галерея вкусов</a></div>
+    <div><h2>Связаться</h2><button data-open="max">В Max</button><button data-open="telegram">В Telegram</button><button data-open="contact">(499) 490 27 27</button></div>
+  </footer>
+  </div>
+  <dialog aria-labelledby="panel-title">
+    <div class="dialog-head">
+      <button class="prev" hidden>Назад</button>
+      <button class="icon dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="panel"></div>
+  </dialog>
+</body>
+</html>

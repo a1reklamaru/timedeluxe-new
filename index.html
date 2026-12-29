@@ -46,7 +46,7 @@
   <main id="main">
     <section class="hero" aria-label="Москва и показ в Баку" aria-roledescription="карусель">
       <div class="hero-text">
-        <div class="hero-line"><span id="season">Сезоны на Тверской</span><span id="counter">(01 / 02)</span></div>
+        <div class="hero-line"><span id="season">Сезоны на Тверской</span></div>
         <div aria-live="polite" aria-atomic="true">
           <div id="moscow-copy">
             <h1>Галерея подарков<br>и кафе-гостиная</h1>
@@ -101,13 +101,16 @@
     </section>
     <section id="photo" class="feature">
       <div class="pair"><img width="480" height="720" loading="lazy" src="assets/ring.jpg" alt="На открытии гостья примеряет кольцо"><img width="480" height="720" loading="lazy" src="assets/guests.jpg" alt="Гости у стола с украшениями"></div>
-      <div class="story"><p>— в галерее на Тверской</p><h2>Фотосессия<br>с украшениями</h2><button class="more" data-open="shoot">Узнать о съёмке</button></div>
+      <div class="story"><h2>Фотосессия<br>с украшениями</h2><button class="more" data-open="shoot">Узнать о съёмке</button></div>
       <p class="credit">Кадры с открытия галереи 22 декабря</p>
     </section>
     <section class="bouquet" id="flowers">
       <img class="back" src="assets/flowers.jpg" loading="lazy" width="1376" height="768" alt="Букет с лентой в шляпной коробке">
       <div><h2>Цветы под заказ</h2><p>Подберём букет к вашей встрече или к подарку</p></div>
-      <button class="frame more" data-open="bouquet">Выбрать букет</button>
+      <nav class="actions" aria-label="Цветы под заказ">
+        <button class="frame more" data-open="bouquet">Выбрать букет</button>
+        <button class="more" data-open="flowerInfo">Подробнее</button>
+      </nav>
     </section>
     <section id="evening">
       <p class="intro">Гости TiMe Deluxe Concierge на открытии галереи<br>22 декабря · Москва</p>
@@ -120,15 +123,15 @@
       <img class="back" width="1440" height="757" src="assets/events.png" alt="Гости праздничного вечера" loading="lazy">
       <video playsinline muted preload="none" src="video/events.mp4" aria-label="Кадры концертов, приёмов и модных показов"></video>
       <button class="player" aria-label="Смотреть видео о событиях" data-name="видео о событиях"><span></span></button>
-      <div class="ribbon"><div class="plaque cocoa"><h2>#ЛЮКСДЕПО</h2><p>— события и встречи</p>
-        <button class="frame more" data-open="archive">Прошедшие события</button>
+      <div class="ribbon"><div class="plaque cocoa"><h2>#ЛЮКСДЕПО</h2><p id="event-highlights">Открытие галереи · Показ в Баку</p>
+        <button class="frame more" data-open="archive">Афиша и архив</button>
       </div></div>
     </section>
     <section class="scene film" id="travel">
       <img class="back" width="1920" height="1080" src="assets/travel.jpg" alt="Яхта на фоне гор в морской бухте" loading="lazy">
       <video playsinline muted preload="none" src="video/travel.mp4" aria-label="Яхта в бухте у скал Эль-Нидо"></video>
       <button class="player" aria-label="Смотреть видео о путешествиях" data-name="видео о путешествиях"><span></span></button>
-      <div class="ribbon"><div class="plaque"><h2>Тревел консьерж</h2><p>— создаём воспоминания</p>
+      <div class="ribbon"><div class="plaque"><h2>Тревел консьерж</h2>
         <button class="frame more" data-open="journey">Об услуге</button>
       </div></div>
     </section>
@@ -136,16 +139,24 @@
       <img width="1440" height="757" class="back" src="assets/address.png" alt="Фасад Vesper на 1-й Тверской-Ямской" loading="lazy">
       <div class="ribbon"><div class="plaque cocoa">
         <h2>На Тверской</h2><p>1-я Тверская-Ямская, 2А · Левое крыло Vesper</p>
-        <div class="actions"><button class="frame more" data-open="route">Как добраться</button><button class="more" data-open="about">О месте</button></div>
+        <div class="actions"><button class="frame more" data-open="route">Как добраться</button><button class="more" data-open="about">О галерее</button></div>
       </div></div>
     </section>
   </main>
   <footer>
-    <div><a href="#top" aria-label="В начало страницы"><img src="assets/logo.svg" alt="TiMe Deluxe" width="166" height="67" loading="lazy"></a><button class="frame more" data-open="tour">Экскурс</button></div>
-    <div><h2>Каталог</h2><button data-open="gifts">Подарки</button><a href="#jewelry">Украшения</a><a href="#flowers">Цветы</a></div>
-    <div><h2>Услуги</h2><button data-open="pack">Упаковка</button><button data-open="delivery">Доставка</button><button data-open="business">Компаниям и бизнесу</button></div>
-    <div><h2>События</h2><button data-open="archive">Календарь событий</button><a href="#address">На Тверской</a><a href="#gastronomy">Галерея вкусов</a></div>
-    <div><h2>Связаться</h2><button data-open="max">В Max</button><button data-open="telegram">В Telegram</button><button data-open="contact">(499) 490 27 27</button></div>
+    <div class="footer-main">
+    <div><a href="#top" aria-label="В начало страницы"><img src="assets/logo.svg" alt="TiMe Deluxe" width="166" height="67" loading="lazy"></a><p class="footer-intro">Пространство, где сервис, искусство и предметный дизайн существуют на одном уровне ценности.</p><button class="frame more" data-open="tour">Экскурс</button></div>
+    <div><h2><button data-open="catalog">Каталог</button></h2><button data-open="gifts">Подарки</button><a href="#jewelry">Украшения</a><a href="#flowers">Цветы</a></div>
+    <div><h2><button data-open="services">Услуги</button></h2><button data-open="pack">Упаковка</button><button data-open="delivery">Доставка</button><button data-open="business">Компаниям и бизнесу</button></div>
+    <div><h2><button data-open="archive">События</button></h2><button data-open="archive">Календарь событий</button><a href="#address">На Тверской</a><a href="#gastronomy">Галерея вкусов</a></div>
+    <div><h2><button data-open="contact">Связаться</button></h2><button data-open="max">В Max</button><button data-open="telegram">В Telegram</button><a href="tel:+74994902727">+7 (499) 490-27-27</a><small>Телефон в Москве</small>
+        <a href="tel:+79698733297">+7 (969) 873-32-97</a><small>PR-служба, коллаборации</small>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 ООО «ВРЕМЯ РОСКОШИ» <span class="inn">ИНН 8602270030</span></span>
+      <a href="https://timedeluxe.art/privacy-policy/" target="_blank" rel="noopener noreferrer">Обработка данных и наши политики</a>
+    </div>
   </footer>
   </div>
   <dialog aria-labelledby="panel-title">

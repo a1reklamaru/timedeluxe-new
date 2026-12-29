@@ -88,7 +88,6 @@ function slide(baku) {
   $('#moscow-copy').hidden = $('#hall').hidden = baku;
   $('#baku-copy').hidden = $('#baku').hidden = !baku;
   $('#season').textContent = baku ? 'AFW × TiMe Deluxe' : 'Сезоны на Тверской';
-  $('#counter').textContent = baku ? '(02 / 02)' : '(01 / 02)';
   $('.slide').classList.toggle('previous',baku);
   $('.slide').setAttribute('aria-label',baku ? 'Вернуться в московский зал' : 'Следующий слайд — показ в Баку');
 }
@@ -110,7 +109,7 @@ const items = {
 };
 const menus = {
   navigation:['Меню',['search','catalog','#gastronomy','services','business','about','#events','contact','#address']],
-  catalog:['Все подборки',['gifts','#jewelry','summer','rings','bouquet','tea','menu','pack']],
+  catalog:['Все подборки',['gifts','#jewelry','bracelets','rings','summer','bouquet','tea','menu','pack']],
   gifts:['Подарки',['falls','cascade','summer','rings','bouquet','pack']],
   services:['Услуги',['tea','shoot','meet','journey','pack','delivery']],
   tour:['Экскурс по галерее',['#top','#visit','#gastronomy','#jewelry','#photo','#flowers','#evening','#events','#travel','#address']]
@@ -120,7 +119,7 @@ const labels = {
   '#flowers':'Цветы под заказ','#evening':'Свой вечер','#events':'Афиша','#travel':'Тревел консьерж','#address':'Как добраться',
   catalog:'Каталог и подборки', search:'Поиск', contact:'Связаться', about:'О галерее', business:'Компаниям и бизнесу',
   menu:'Чай и кофе · Меню',tea:'Время чая на Тверской',shoot:'Фотосессия с украшениями',meet:'Обсудить свой вечер',
-  bouquet:'Цветы под заказ',journey:'Тревел консьерж', archive:'Прошедшие события',show:'Azerbaijan Fashion Week × TiMe Deluxe',
+  bouquet:'Цветы под заказ',journey:'Тревел консьерж', archive:'Афиша и архив',opening:'Открытие галереи на Тверской',bracelets:'Браслеты',flowerInfo:'Как выбрать букет',gatsby:'Авторский букет Gatsby',air:'Композиция Love In The Air',show:'Azerbaijan Fashion Week × TiMe Deluxe',
   summer:'Лето любви',rings:'Кольца',pack:'Упаковка подарков',delivery:'Доставка и самовывоз',
   book:'Выбрать время для столика', route:'Как добраться',telegram:'Telegram',max:'Max',basket:'Корзина',favorites:'Избранное',
   ...Object.fromEntries(Object.entries(menus).map(([key,[title]])=>[key,title])),
@@ -128,7 +127,7 @@ const labels = {
 };
 const thumbs = {gifts:'presents.jpg',falls:'falls.png',cascade:'cascade.png',tea:'afternoon.png',menu:'tea.png',summer:'summer.jpg',rings:'rings.webp',bouquet:'flowers.jpg',shoot:'ring.jpg',meet:'friends.jpg',journey:'travel.jpg','#jewelry':'cascade.png'};
 const list = keys => '<div class="list">'+keys.map(key => {
-  const content = (thumbs[key] ? `<img src="assets/${thumbs[key]}" alt="" width="56" height="56">` : '')+labels[key];
+  const content = (thumbs[key] ? `<img src="assets/${thumbs[key]}" alt="" width="56" height="56">` : '')+(activePanel==='opening'&&key==='#photo'?'Фото у витрины':activePanel==='opening'&&key==='#evening'?'Гости вечера':labels[key]);
   return key.startsWith('#') ? `<a href="${key}">${content}</a>` : `<button data-open="${key}">${content}</button>`;
 }).join('')+'</div>';
 const textBlock = s => `<p>${s}</p>`;
@@ -138,7 +137,11 @@ const actions = (...buttons) => `<div class="actions">${buttons.join('')}</div>`
 const visual = src => `<img class="visual" src="assets/${src}" alt="" width="480" height="350">`;
 const nav = (anchor,text=labels[anchor]) => `<a class="frame" href="${anchor}">${text}</a>`;
 const details = {
-  about:['В левом крыле Vesper на Тверской собраны украшения и подарки. Рядом с витринами — кафе-гостиная, где можно встретиться за чашкой кофе.',['tour','route']],
+  about:['На углу 1-й Тверской-Ямской и Оружейного переулка когда-то играли спектакли 4-й студии МХАТ. Теперь здесь наша галерея.', ['tea','route']],
+  bracelets:['В коллекции «Византия» есть браслеты «Аметистовый вечер» и «Вдохновение Византии». Уточнить размер и наличие можно в галерее.',['contact','#jewelry']],
+  flowerInfo:['Скажите, для кого букет, какие цветы любит получатель и на какую сумму вы рассчитываете. Можно выбрать букет, композицию в коробке или обсудить свой вариант с флористом.',['gatsby','air','bouquet']],
+  gatsby:['Белые и кремовые пионовидные розы, каллы и амарант с бордовыми акцентами.',['bouquet','contact']],
+  air:['Пионовидные розы, гортензия и ранункулюсы в плетёной сумке. Этой композиции сейчас нет в наличии. Можно обсудить похожий вариант.',['bouquet','contact']],
   business:['Корпоративные подарки, деловые встречи и камерные мероприятия в галерее. Начните с выбора повода и числа гостей.',['meet','gifts','contact']],
   summer:['В летней коллекции — украшения с мотивами цветов и ягод. Уточнить, что есть в витрине, можно у команды галереи.',['#jewelry','contact']],
   rings:['Кольца можно рассмотреть и примерить в галерее. Узнайте у консьержа, есть ли нужный размер.',['#jewelry','contact']],
@@ -146,7 +149,7 @@ const details = {
   delivery:['Украшения можно забрать в салоне. Доставка СДЭК по России оплачивается отдельно. Стоимость и сроки зависят от адреса.',['route','contact']],
   tea:['Программа чаепития на Тверской объединяет несколько подач, от бокала игристого до чая с десертами. Уточните у консьержа состав сета и удобное время.',['contact','menu']],
   journey:['Консьерж поможет выбрать направление, составить маршрут и спланировать поездку под ваши даты и интересы.',['contact']],
-  archive:['Новые даты пока не объявлены. В архиве — юбилейный показ в Баку в июле 2026 года.',['show','#evening']],
+  opening:['22 декабря в Москве открылась галерея TiMe Deluxe. На фотографиях с вечера гости примеряют украшения и встречаются за столом в кафе-гостиной.',['#photo','#evening']],
   show:['На юбилейной неделе моды в Баку TiMe Deluxe представил коллекцию украшений «Талисман».',[]],
   menu:['Из меню на Тверской',['tea','book']],
   route:['Москва, 1-я Тверская-Ямская, 2А. Левое крыло Vesper на Тверской. Галерея открыта ежедневно с 9:00 до 21:00.',[]],
@@ -179,7 +182,30 @@ function item(key) {
       available?`<button class="frame primary" data-cart="${key}">${basket.has(key)?'Открыть корзину':'В корзину'}</button>`:button('contact','Уточнить наличие'))+
     note('Данные из каталога на момент сборки. В демонстрационной версии оформление заказа отключено.');
 }
+// Даты начала в Москве. В афишу попадают только подтверждённые события.
+const calendar = [
+  {day:'2026-12-22',city:'Москва',key:'opening',short:'Открытие галереи'},
+  {day:'2026-07-20',city:'Баку',key:'show',short:'Показ в Баку'}
+];
+function schedule() {
+  const parts=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Moscow'}).formatToParts(new Date());
+  const date=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+  const today=[date.year,date.month,date.day].join('-');
+  const sorted=calendar.slice().sort((a,b)=>a.day.localeCompare(b.day));
+  return {upcoming:sorted.filter(e=>e.day>=today),past:sorted.filter(e=>e.day<today).reverse()};
+}
+function eventRows(rows) {
+  return '<div class="list">'+rows.map(e=>'<button data-open="'+e.key+'"><span><small class="event-date">'+e.day.split('-').reverse().join('.')+' · '+e.city+'</small>'+labels[e.key]+'</span></button>').join('')+'</div>';
+}
+function eventPanel() {
+  const {upcoming,past}=schedule();
+  const next=upcoming.length ? eventRows(upcoming) : textBlock('Новые даты пока не объявлены.');
+  return next+(past.length?'<h3>Прошедшие события</h3>'+eventRows(past):'')+actions(nav('#evening','Провести свой вечер'));
+}
+const {upcoming,past}=schedule();
+$('#event-highlights').textContent=(upcoming.length?upcoming:past).slice(0,2).map(e=>e.short).join(' · ');
 function contents(key) {
+  if(key==='archive')return eventPanel();
   if (menus[key]) return list(menus[key][1]);
   if (items[key]) return item(key);
   if (topics[key]) return requestDraft(key);
@@ -193,7 +219,8 @@ function contents(key) {
   const [description,links]=details[key];
   let extra='';
   if(key==='menu') extra='<div class="list"><p>Кофе доппио</p><p>Протеиновая конфета «Финик»</p><p>Конфета с розмарином, кешью и розовой гималайской солью в тёмном шоколаде</p></div>';
-  if(key==='contact') extra=contactInfo;
+  if(key==='about') extra=textBlock('Заходите с подругой на чай. Пока накрывают на стол, можно примерить серьги у витрины или выбрать подарок.');
+  if(key==='contact') extra=contactInfo+textBlock('PR-служба и коллаборации<br>+7 (969) 873-32-97');
   if(key==='show') extra=actions('<button data-watch class="frame primary">Смотреть показ</button>',nav('#events'));
   if(key==='route') extra=contactInfo+actions('<a class="frame" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?rtext=~55.770876,37.595111">Маршрут в Яндекс Картах ↗</a>');
   return textBlock(description)+extra+(links.length?list(links):'');
@@ -223,7 +250,7 @@ function bindDraft(key) {
 function searchResults() {
   const clean=s=>s.toLowerCase().replaceAll('ё','е').trim();
   const q=clean($('[name=find]').value).slice(0,65);
-  const keys=['gifts','falls','cascade','menu','tea','shoot','meet','bouquet','archive','show','route','contact','journey','pack','delivery','business'];
+  const keys=['gifts','falls','cascade','bracelets','rings','summer','menu','tea','shoot','meet','bouquet','gatsby','air','archive','opening','show','route','contact','journey','pack','delivery','business'];
   const synonyms={meet:'свой вечер мероприятие праздник гости',book:'столик',menu:'кафе гастрономия бронь столик десерт доппио',route:'адрес вход тверская часы работы',shoot:'съемка',contact:'телефон',gifts:'подарок украшения',bouquet:'букет',archive:'афиша события'};
   const result=keys.filter(k=>clean(labels[k]+' '+(synonyms[k]||'')).includes(q));
   $('.matches').innerHTML=result.length?list(result):textBlock('Ничего не найдено. Попробуйте «чай» или «фото».');

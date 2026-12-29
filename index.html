@@ -9,8 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
   <title>TiMe Deluxe Moscow — Галерея подарков и кафе-гостиная</title>
   <link rel="icon" href="assets/logo.svg">
-  <link rel="stylesheet" href="main.css">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="main.css?v=a9c6c5c45c">
+  <script defer src="main.js?v=6d37fd03d1"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -77,13 +77,41 @@
       </div>
     </section>
     <nav class="visit" id="visit" aria-label="Что здесь есть">
-      <div class="choices">
-        <button data-open="gifts"><img src="assets/presents.jpg" width="300" height="300" alt=""><span>Подарки</span><small>Посмотреть коллекции</small></button>
-        <button data-open="menu"><img src="assets/afternoon.png" width="300" height="300" alt=""><span>Чай и кофе</span><small>Открыть меню</small></button>
-        <a href="#photo"><img src="assets/ring.jpg" width="480" height="720" alt=""><span>Фотосессия</span><small>Узнать о съёмке</small></a>
-        <a href="#evening"><img src="assets/friends.jpg" width="480" height="720" alt=""><span>Свой вечер</span><small>Обсудить встречу</small></a>
+      <div class="choices" aria-label="Истории галереи" role="group">
+        <div class="choice">
+          <button class="cover" data-story="gifts" aria-haspopup="dialog" aria-label="Смотреть историю «Подарки»"><span class="medallion"><img src="assets/presents.jpg" alt="" width="300" height="300"></span>Подарки</button>
+          <button class="shortcut" data-open="gifts">Выбрать подарок</button>
+        </div>
+        <div class="choice">
+          <button class="cover" data-story="menu" aria-haspopup="dialog" aria-label="Смотреть историю «Чай и кофе»"><span class="medallion"><img src="assets/afternoon.png" alt="" width="300" height="300"></span>Чай и кофе</button>
+          <button class="shortcut" data-open="menu">Открыть меню</button>
+        </div>
+        <div class="choice">
+          <button class="cover" data-story="shoot" aria-haspopup="dialog" aria-label="Смотреть историю «Фотосессия»"><span class="medallion"><img src="assets/ring.jpg" alt="" width="480" height="720"></span>Фотосессия</button>
+          <button class="shortcut" data-open="shoot">Узнать о съёмке</button>
+        </div>
+        <div class="choice">
+          <button class="cover" data-story="meet" aria-haspopup="dialog" aria-label="Смотреть историю «Свой вечер»"><span class="medallion"><img src="assets/friends.jpg" alt="" width="480" height="720"></span>Свой вечер</button>
+          <button class="shortcut" data-open="meet">Обсудить встречу</button>
+        </div>
+        <div class="choice choice-flowers">
+          <button class="cover" data-story="bouquet" aria-haspopup="dialog" aria-label="Смотреть историю «Цветы»"><span class="medallion"><img src="assets/flowers.jpg" alt="" width="480" height="480"></span>Цветы</button>
+          <button class="shortcut" data-open="bouquet">Подобрать букет</button>
+        </div>
+        <div class="choice choice-events">
+          <button class="cover" data-story="archive" aria-haspopup="dialog" aria-label="Смотреть историю «События»"><span class="medallion"><img src="assets/guests.jpg" alt="" width="480" height="720"></span>События</button>
+          <button class="shortcut" data-open="archive">Афиша и архив</button>
+        </div>
       </div>
-      <button class="more all" data-open="catalog">Все подборки</button>
+      <div class="visit-links">
+        <a href="#jewelry">Украшения</a>
+        <button data-open="rings">Кольца</button>
+        <button data-open="bracelets">Браслеты</button>
+        <button class="extra-flowers" data-open="bouquet">Цветы</button>
+        <button data-open="tea">Время чая</button>
+        <button class="extra-events" data-open="archive">События</button>
+        <button class="all" data-open="catalog">Все подборки →</button>
+      </div>
     </nav>
     <section id="gastronomy">
       <p class="intro">Встретимся за чаем на Тверской.<br>Выберите десерт и примерьте украшения у витрины.</p>
@@ -165,6 +193,28 @@
       <button class="icon dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div id="panel"></div>
+  </dialog>
+  <dialog id="visit-story" aria-labelledby="story-name">
+    <div class="story-page">
+      <img class="story-image" alt="">
+      <div class="story-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="story-bar">
+        <img class="story-icon" alt="" width="32" height="32">
+        <span id="story-name"></span>
+        <button class="story-play" aria-label="Включить автоматическую смену кадров">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z" stroke="none" fill="currentColor"/><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        </button>
+        <button class="story-close" aria-label="Закрыть историю" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="story-turn">
+        <button class="story-prev" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="story-next" aria-label="Следующий кадр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="story-copy" aria-live="polite" aria-atomic="true">
+        <small></small><h2></h2><p></p>
+      </div>
+      <button class="story-go more"></button>
+    </div>
   </dialog>
 </body>
 </html>

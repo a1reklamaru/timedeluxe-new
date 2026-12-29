@@ -2,7 +2,8 @@
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-const dialog = $('dialog');
+const dialog = $('dialog[aria-labelledby="panel-title"]');
+const storyDialog = $('#visit-story');
 const panel = $('#panel');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const players = $$('.film');
@@ -37,7 +38,7 @@ const screenObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
     const v = $('video', entry.target);
     if (!entry.isIntersecting) v.pause();
-    if (v === hall && entry.intersectionRatio > .15 && firstVisit && !document.hidden && !dialog.open) {
+    if (v === hall && entry.intersectionRatio > .15 && firstVisit && !document.hidden && !dialog.open && !storyDialog.open) {
       firstVisit = false;
       if (!reduceMotion.matches && !navigator.connection?.saveData && !location.hash) playback(v);
     }
@@ -52,7 +53,7 @@ for (const node of players) {
     else video.pause();
   });
   video.addEventListener('play', () => {
-    if (!visible(node) || dialog.open) {video.pause(); return;}
+    if (!visible(node) || dialog.open || storyDialog.open) {video.pause(); return;}
     pauseOthers(video);
     showControls(node);
   });
@@ -288,7 +289,7 @@ dialog.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   const target=e.target.closest('button,a');
   if(!target)return;
-  if(target.matches('dialog a[href^="#"]'))dialog.close();
+  if(target.matches('dialog a[href^="#"]')){dialog.close();storyDialog.close();}
   const {open,like,cart}=target.dataset;
   if(open) display(open);
   if(like){
@@ -300,8 +301,153 @@ document.addEventListener('click',e=>{
   if(cart){basket.add(cart);updateCounts();display('basket');}
   if(target.hasAttribute('data-clear')){basket.clear();updateCounts();display('basket',false);}
   if(target.hasAttribute('data-watch')){
-    dialog.close();slide(true);
+    dialog.close();storyDialog.close();slide(true);
     window.scrollTo({top:0,behavior:'instant'});
     playback($('#baku video'));
   }
 });
+
+// У каждого направления своя история. Ссылка под обложкой открывает раздел напрямую.
+const visitStories = {
+  gifts: [
+    ['presents.jpg','Выбираем подарок','Можно начать с любимого цвета. Как насчёт красного?','Браслет с красными камнями и венецианская маска'],
+    ['cascade.png','«Карамельный каскад»','Примерьте колье перед зеркалом. Посмотрите, как ложатся цепочки и как меняется цвет камней.','Колье с золотистыми камнями','cascade','Рассмотреть колье'],
+    ['flowers.jpg','И букет к нему','К золотистым камням мы бы выбрали цветы в кремовых тонах.','Светлый букет в шляпной коробке','bouquet','Выбрать цветы']
+  ],
+  menu: [
+    ['hall-mobile.jpg','Встретимся на Тверской?','Заходите в левое крыло Vesper. Здесь, рядом с витринами, наша кафе-гостиная.','Интерьер галереи на Тверской'],
+    ['tea.png','Чай у окна','За окном шумит Тверская. На столе уже чай, а на этажерке — угощения.','Чайный стол у окна'],
+    ['afternoon.png','«Время чая»','Для долгой встречи с друзьями у нас есть отдельная программа. Начинаем с игристого, завершаем чаем с десертами.','Гости за столом с десертами','tea','Посмотреть программу']
+  ],
+  shoot: [
+    ['ring.jpg','Кольцо в кадре','Иногда для портрета достаточно рук. Вот такой момент поймал фотограф на открытии.','Примерка кольца крупным планом'],
+    ['guests.jpg','Вместе с подругами','А когда вы в последний раз фотографировались все вместе?','Гости на открытии галереи'],
+    ['hall-mobile.jpg','Съёмка в галерее','Где сделаем первые кадры? У витрин, у окна или за чайным столом?','Витрины и кресла в галерее']
+  ],
+  meet: [
+    ['friends.jpg','Вечер на Тверской','Первые гости, первые фотографии. Так мы встречали друзей на открытии галереи.','Две гостьи в галерее'],
+    ['evening.jpg','За одним столом','Здесь можно собрать друзей, например на день рождения.','Гости за столом на открытии'],
+    ['hall-mobile.jpg','Кого пригласим?','Расскажите, что хотите отметить и сколько будет гостей. Консьерж подскажет, как устроить встречу.','Интерьер галереи для встречи']
+  ],
+  bouquet: [
+    ['flowers.jpg','Букет для встречи','Какой букет вы хотели бы вручить за чайным столом?','Букет в светлой коробке'],
+    ['presents.jpg','Букет и украшение','Если подарок уже выбран, покажите его фотографию. Так проще подобрать цветы в тон.','Маска и браслет с красными камнями'],
+    ['tea.png','К какому дню?','Назовите консьержу дату встречи и любимые цветы. Он уточнит, что будет в наличии.','Сервированный стол в кафе-гостиной']
+  ],
+  archive: [
+    ['guests.jpg','Открытие галереи','Пока одни гости выбирали украшения, другие уже собирались за столом.','Гости галереи за столом'],
+    ['ring.jpg','У витрин','Между встречами и фотографиями успели примерить украшения.','Гостья примеряет кольцо'],
+    ['evening.jpg','За чайным столом','Вечер продолжился в кафе-гостиной. В архиве можно посмотреть и другие события TiMe Deluxe.','Гости в кафе-гостиной']
+  ]
+};
+
+function initVisitStories(viewer) {
+  const find = selector => $(selector, viewer);
+  const photo = find('.story-image'), play = find('.story-play'), go = find('.story-go');
+  const prev = find('.story-prev'), next = find('.story-next'), bars = $$('.story-progress i', viewer);
+  const opening = new Set(['guests.jpg','friends.jpg','ring.jpg','evening.jpg']);
+  const duration = 6000;
+  let cover, frames, step, destination, playing = false, timer, elapsed = 0, last, touchStart;
+  function progress(portion) {
+    bars[step].style.setProperty('--portion', String(portion));
+  }
+  function setPlaying(on) {
+    cancelAnimationFrame(timer);
+    playing = on;
+    play.classList.toggle('playing', on);
+    play.setAttribute('aria-label', on ? 'Приостановить показ' : 'Включить автоматическую смену кадров');
+    if(on){
+      last = performance.now();
+      timer = requestAnimationFrame(tick);
+    }
+  }
+  function tick(now) {
+    if(!playing || !viewer.open) return;
+    elapsed += Math.max(now - last, 0);
+    last = now;
+    progress(Math.min(1,elapsed / duration));
+    if(elapsed >= duration){
+      if(step === frames.length - 1){
+        setPlaying(false);
+        elapsed = 0;
+        return;
+      }
+      paint(step + 1);
+    }
+    timer = requestAnimationFrame(tick);
+  }
+  function paint(position) {
+    step = position;
+    elapsed = 0;
+    last = performance.now();
+    const [file,title,text,alt,action,label] = frames[step];
+    destination = action || cover.dataset.story;
+    photo.dataset.file = file;
+    photo.alt = alt;
+    photo.src = 'assets/' + file;
+    find('.story-copy small').textContent = opening.has(file) ? 'Открытие галереи · 22 декабря' : '1-я Тверская-Ямская, 2А';
+    find('.story-copy h2').textContent = title;
+    find('.story-copy p').textContent = text;
+    go.textContent = label || cover.nextElementSibling.textContent;
+    bars.forEach((bar,i) => bar.style.setProperty('--portion', i < step || (i === step && !playing) ? '1' : '0'));
+    const first = step === 0, final = step === frames.length - 1;
+    if(first && document.activeElement === prev) next.focus({preventScroll:true});
+    prev.disabled = first;
+    next.setAttribute('aria-label', final ? 'Вернуться ко всем историям' : 'Следующий кадр');
+    if(final) cover.classList.add('seen');
+  }
+  function change(direction) {
+    if(!viewer.open || dialog.open) return;
+    if(step + direction === frames.length) viewer.close();
+    else if(step + direction >= 0) paint(step + direction);
+  }
+  for(const button of $$('.cover[data-story]')){
+    button.addEventListener('click', () => {
+      firstVisit = false;
+      pauseOthers();
+      cover = button;
+      frames = visitStories[cover.dataset.story];
+      find('.story-icon').src = $('img',cover).src;
+      find('#story-name').textContent = cover.textContent.trim();
+      setPlaying(false);
+      paint(0);
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  go.addEventListener('click', () => {
+    setPlaying(false);
+    display(destination);
+  });
+  play.addEventListener('click', () => setPlaying(!playing));
+  find('.story-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => {if(e.target === viewer) viewer.close();});
+  viewer.addEventListener('close', () => {
+    setPlaying(false);
+    touchStart = null;
+  });
+  prev.addEventListener('click', () => change(-1));
+  next.addEventListener('click', () => change(1));
+  viewer.addEventListener('keydown', e => {
+    if(e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    change(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  viewer.addEventListener('touchstart', e => {
+    touchStart = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  viewer.addEventListener('touchcancel', () => {touchStart = null;});
+  viewer.addEventListener('touchend', e => {
+    if(!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if(Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.35){
+      if(e.cancelable) e.preventDefault();
+      change(dx < 0 ? 1 : -1);
+    }
+  }, {passive:false});
+  document.addEventListener('visibilitychange', () => {if(document.hidden) setPlaying(false);});
+  window.addEventListener('pagehide', () => setPlaying(false));
+}
+initVisitStories(storyDialog);
